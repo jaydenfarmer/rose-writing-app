@@ -1,0 +1,18 @@
+<div class="navbar">
+  <div class="navbar-container">
+    <div class="navbar-btns">
+      <button
+        [class.active]="(currentPage$ | async) === 'request'"
+        (click)="setPage('request')"
+      >
+        Request
+      </button>
+      <button
+        [class.active]="(currentPage$ | async) === 'portfolio'"
+        (click)="setPage('portfolio')"
+      >
+        Portfolio
+      </button>
+    </div>
+  </div>
+</div>

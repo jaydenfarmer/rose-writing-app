@@ -1,0 +1,27 @@
+<div class="container">
+  <form class="request-form">
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" />
+
+    <label for="price">Price:</label>
+    <input type="text" id="price" name="price" />
+
+    <label for="subject">Subject:</label>
+    <input type="text" id="subject" name="subject" />
+
+    <label for="description">Description:</label>
+    <textarea
+      id="description"
+      name="description"
+      placeholder="Please describe your writing request in detail..."
+    ></textarea>
+
+    <button type="submit" class="submit-btn" (click)="test()">
+      Submit Request
+    </button>
+  </form>
+
+  <div class="image-container">
+    <img src="rose-free.jpg" alt="Rose Writing Services" />
+  </div>
+</div>
