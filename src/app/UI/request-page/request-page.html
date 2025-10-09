@@ -1,27 +1,164 @@
-<div class="container">
-  <form class="request-form">
-    <label for="email">Email:</label>
-    <input type="email" id="email" name="email" />
+<div class="request-page-container">
+  <!-- Header Section -->
+  <section class="request-header">
+    <div class="header-content">
+      <h1>Start Your Project</h1>
+      <p class="header-subtitle">
+        Tell us about your technical writing needs and get a custom quote
+      </p>
+    </div>
+  </section>
 
-    <label for="price">Price:</label>
-    <input type="text" id="price" name="price" />
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="content-wrapper">
+      <div class="form-section">
+        <div class="form-container">
+          <h2>Project Details</h2>
+          <form
+            class="request-form"
+            #requestForm="ngForm"
+            (ngSubmit)="onSubmit()"
+          >
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                [(ngModel)]="formData.email"
+                placeholder="your@email.com"
+                required
+              />
+            </div>
 
-    <label for="subject">Subject:</label>
-    <input type="text" id="subject" name="subject" />
+            <div class="form-group">
+              <label for="subject">Project Title *</label>
+              <input
+                type="text"
+                id="subject"
+                name="subject"
+                [(ngModel)]="formData.subject"
+                placeholder="e.g., API Documentation for Payment Platform"
+                required
+              />
+            </div>
 
-    <label for="description">Description:</label>
-    <textarea
-      id="description"
-      name="description"
-      placeholder="Please describe your writing request in detail..."
-    ></textarea>
+            <div class="form-group">
+              <label for="price">Budget Range</label>
+              <select id="price" name="price" [(ngModel)]="formData.price">
+                <option value="">Select budget range</option>
+                <option value="Under $500">Under $500</option>
+                <option value="$500 - $1,000">$500 - $1,000</option>
+                <option value="$1,000 - $2,500">$1,000 - $2,500</option>
+                <option value="$2,500 - $5,000">$2,500 - $5,000</option>
+                <option value="$5,000+">$5,000+</option>
+                <option value="Discuss">Let's discuss</option>
+              </select>
+            </div>
 
-    <button type="submit" class="submit-btn" (click)="test()">
-      Submit Request
-    </button>
-  </form>
+            <div class="form-group">
+              <label for="project-type">Project Type</label>
+              <select
+                id="project-type"
+                name="projectType"
+                [(ngModel)]="formData.projectType"
+              >
+                <option value="">Select project type</option>
+                <option value="API Documentation">API Documentation</option>
+                <option value="User Manual">User Manual</option>
+                <option value="Technical Tutorial">Technical Tutorial</option>
+                <option value="Process Documentation">
+                  Process Documentation
+                </option>
+                <option value="Software Guide">Software Guide</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
 
-  <div class="image-container">
-    <img src="rose-free.jpg" alt="Rose Writing Services" />
+            <div class="form-group">
+              <label for="description">Project Description *</label>
+              <textarea
+                id="description"
+                name="description"
+                [(ngModel)]="formData.description"
+                placeholder="Please describe your project in detail. Include information about your target audience, scope, timeline, and any specific requirements..."
+                rows="6"
+                required
+              ></textarea>
+              <small class="form-hint"
+                >The more details you provide, the more accurate our quote will
+                be.</small
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="timeline">Timeline</label>
+              <select
+                id="timeline"
+                name="timeline"
+                [(ngModel)]="formData.timeline"
+              >
+                <option value="">When do you need this completed?</option>
+                <option value="ASAP (Rush job)">ASAP (Rush job)</option>
+                <option value="Within 1 week">Within 1 week</option>
+                <option value="Within 2 weeks">Within 2 weeks</option>
+                <option value="Within 1 month">Within 1 month</option>
+                <option value="Flexible">Flexible timeline</option>
+              </select>
+            </div>
+
+            <button
+              type="submit"
+              class="submit-btn"
+              [disabled]="!requestForm.form.valid"
+            >
+              <span class="btn-text">Send Project Request</span>
+              <span class="btn-icon">→</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="info-section">
+        <div class="info-card">
+          <h3>What Happens Next?</h3>
+          <div class="process-steps">
+            <div class="step">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <h4>Review</h4>
+                <p>We'll review your project details within 24 hours</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <h4>Quote</h4>
+                <p>Receive a detailed proposal with timeline and pricing</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                <h4>Kickoff</h4>
+                <p>Start your project with clear milestones and deliverables</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <h3>Need to Discuss First?</h3>
+          <p>
+            Have questions about your project? Want to discuss requirements
+            before submitting?
+          </p>
+          <a href="mailto:hello@rosewriting.com" class="contact-link">
+            📧 hello@rosewriting.com
+          </a>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
