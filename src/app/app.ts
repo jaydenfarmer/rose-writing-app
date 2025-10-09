@@ -4,11 +4,10 @@ import { Navbar } from './components/navbar/navbar';
 import { PortfolioPage } from './UI/portfolio-page/portfolio-page';
 import { NavService } from './services/nav.service';
 import { AsyncPipe } from '@angular/common';
-import { NgIf } from '@angular/common';
 
 @Component({
   selector: 'app-root',
-  imports: [RequestPage, Navbar, PortfolioPage, AsyncPipe, NgIf],
+  imports: [RequestPage, Navbar, PortfolioPage, AsyncPipe],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
