@@ -193,7 +193,7 @@ section h2 {
 
 /* Testimonials Section */
 .testimonials-section {
-  background: #f9f9f9;
+  background: white;
 }
 
 .testimonials-grid {
@@ -241,7 +241,7 @@ section h2 {
 
 /* Services Section */
 .services-section {
-  background: white;
+  background: #f9f9f9;
 }
 
 .services-grid {
